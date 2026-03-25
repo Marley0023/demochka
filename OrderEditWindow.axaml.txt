@@ -1,0 +1,90 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:demo1"
+        mc:Ignorable="d"
+        x:Class="demo1.OrderEditWindow"
+        Width="760"
+        Height="740"
+        Title="Редактирование заказа"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+  <Grid RowDefinitions="*,Auto">
+    <ScrollViewer Grid.Row="0" Background="#7FFF00">
+      <StackPanel Margin="16" Spacing="10">
+        <DockPanel LastChildFill="False">
+          <StackPanel DockPanel.Dock="Left" Width="250" Spacing="6">
+            <TextBlock Text="Номер заказа"/>
+            <TextBox x:Name="orderNumberBox"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Left" Width="250" Spacing="6">
+            <TextBlock Text="Код чека"/>
+            <TextBox x:Name="receiptCodeBox"/>
+          </StackPanel>
+        </DockPanel>
+
+        <DockPanel LastChildFill="False">
+          <StackPanel DockPanel.Dock="Left" Width="250" Spacing="6">
+            <TextBlock Text="Дата заказа"/>
+            <DatePicker x:Name="orderDatePicker"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Left" Width="250" Spacing="6">
+            <TextBlock Text="Дата доставки"/>
+            <DatePicker x:Name="deliveryDatePicker"/>
+          </StackPanel>
+        </DockPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Статус заказа"/>
+          <TextBox x:Name="orderStatusBox"/>
+        </StackPanel>
+
+        <DockPanel LastChildFill="False">
+          <StackPanel DockPanel.Dock="Left" Width="330" Spacing="6">
+            <TextBlock Text="Пункт выдачи"/>
+            <ComboBox x:Name="pickupPointsComboBox"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Left" Width="330" Spacing="6">
+            <TextBlock Text="Клиент (user)"/>
+            <ComboBox x:Name="usersComboBox"/>
+          </StackPanel>
+        </DockPanel>
+
+        <Separator/>
+
+        <TextBlock Text="Позиции заказа" FontWeight="Bold"/>
+
+        <ListBox x:Name="orderItemsListBox"
+                 SelectionMode="Single"
+                 Height="220">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="local:OrderItemDto">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="{Binding Article}" Width="120"/>
+                <TextBlock Text="{Binding ProductName}" Width="340"/>
+                <TextBlock Text="{Binding Quantity}" Width="80"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Top">
+          <ComboBox x:Name="productsComboBox" Width="420"/>
+          <StackPanel Width="160">
+            <TextBlock Text="Количество" />
+            <TextBox x:Name="quantityBox"/>
+          </StackPanel>
+          <Button x:Name="addItemButton" Content="Добавить позицию" Width="160"/>
+        </StackPanel>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="16">
+      <Button Content="Отмена" Width="120" x:Name="cancelButton"/>
+      <Button Content="Сохранить" Width="140" x:Name="saveButton" Background="#00FA9A"/>
+    </StackPanel>
+  </Grid>
+</Window>
+
