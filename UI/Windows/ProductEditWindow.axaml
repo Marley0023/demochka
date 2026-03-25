@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="demo1.ProductEditWindow"
+        Width="560"
+        Height="680"
+        Title="Редактирование товара"
+        WindowStartupLocation="CenterOwner"
+        Background="#FFFFFF">
+  <Grid RowDefinitions="*,Auto">
+    <ScrollViewer Grid.Row="0" Background="#7FFF00">
+      <StackPanel Margin="16" Spacing="8">
+        <TextBlock Text="Артикул"/>
+        <TextBox x:Name="articleBox"/>
+
+        <TextBlock Text="Название товара"/>
+        <TextBox x:Name="productNameBox"/>
+
+        <TextBlock Text="Единица измерения"/>
+        <TextBox x:Name="unitBox"/>
+
+        <TextBlock Text="Цена"/>
+        <TextBox x:Name="priceBox"/>
+
+        <TextBlock Text="Скидка (кол-во)" />
+        <TextBox x:Name="discountBox"/>
+
+        <TextBlock Text="Количество на складе"/>
+        <TextBox x:Name="stockBox"/>
+
+        <TextBlock Text="Категория"/>
+        <ComboBox x:Name="categoryComboBox" />
+
+        <TextBlock Text="Производитель"/>
+        <ComboBox x:Name="manufacturerComboBox" />
+
+        <TextBlock Text="Поставщик"/>
+        <ComboBox x:Name="supplierComboBox" />
+
+        <TextBlock Text="Описание (необязательно)"/>
+        <TextBox x:Name="descriptionBox"/>
+
+        <TextBlock Text="Фото (путь/имя файла, необязательно)"/>
+        <TextBox x:Name="photoBox"/>
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="16">
+      <Button Content="Отмена" Width="120" x:Name="cancelButton"/>
+      <Button Content="Сохранить" Width="140" x:Name="saveButton" Background="#00FA9A"/>
+    </StackPanel>
+  </Grid>
+</Window>
+

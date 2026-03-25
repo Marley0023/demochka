@@ -1,0 +1,158 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:demo1"
+        mc:Ignorable="d"
+        x:Class="demo1.MainMenuWindow"
+        Title="ООО 'Обувь' - Главное меню"
+        Width="1100"
+        Height="720"
+        Background="#FFFFFF"
+        Icon="avares://demo1/assets/Icon.ico">
+  <Grid RowDefinitions="Auto,*" ColumnDefinitions="*">
+    <DockPanel Grid.Row="0" LastChildFill="False" Margin="12">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Spacing="10">
+        <Image Source="avares://demo1/assets/Icon.png"
+               Width="42"
+               Height="42"
+               Stretch="Uniform"
+               VerticalAlignment="Center"/>
+        <TextBlock x:Name="roleLabel" FontSize="16" FontWeight="Bold" Foreground="Black"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Spacing="10">
+        <Button x:Name="logoutButton" Content="Выйти" Width="100" Foreground="Black" Background="red"/>
+      </StackPanel>
+    </DockPanel>
+
+    <TabControl Grid.Row="1" Margin="12" Background="#7FFF00">
+      <TabItem x:Name="productsTab" Header="Товары">
+        <Grid RowDefinitions="Auto,*">
+          <StackPanel x:Name="productsFiltersPanel"
+                      Orientation="Horizontal"
+                      Spacing="10"
+                      Margin="0,0,0,10"
+                      HorizontalAlignment="Left"
+                      Background="#7FFF00">
+            <TextBox x:Name="productSearchBox" Width="240" Watermark="Поиск (название/артикул)"/>
+            <ComboBox x:Name="categoriesComboBox" Width="200" />
+            <ComboBox x:Name="manufacturersComboBox" Width="200" />
+            <ComboBox x:Name="productsSortComboBox" Width="200"/>
+            <Button x:Name="refreshProductsButton" Content="Обновить" Width="120" Background="#00FA9A"/>
+          </StackPanel>
+
+          <StackPanel x:Name="productsAdminPanel"
+                      Orientation="Horizontal"
+                      Spacing="10"
+                      Margin="0,0,0,10"
+                      HorizontalAlignment="Right"
+                      Grid.Row="0"
+                      VerticalAlignment="Top"
+                      IsVisible="False"
+                      Background="#7FFF00">
+            <Button x:Name="addProductButton" Content="Добавить" Width="120" Background="#00FA9A"/>
+            <Button x:Name="editProductButton" Content="Изменить" Width="120" Background="#00FA9A"/>
+            <Button x:Name="deleteProductButton" Content="Удалить" Width="120" Background="#00FA9A"/>
+          </StackPanel>
+
+          <ListBox x:Name="productsListBox"
+                   Grid.Row="1"
+                   SelectionMode="Single">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="local:ProductDto">
+                <Border Background="#FFFFFF" BorderBrush="#7FFF00" BorderThickness="1" Padding="10">
+                  <Grid ColumnDefinitions="170,*,240">
+                    <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Width="160" Height="95">
+                      <Grid>
+                        <Image IsVisible="{Binding Photo, Converter={StaticResource PhotoExistsToBoolConverter}}"
+                               Source="{Binding Photo, Converter={StaticResource PhotoPathToBitmapConverter}}"
+                               Stretch="UniformToFill"/>
+                        <TextBlock IsVisible="{Binding Photo, Converter={StaticResource PhotoExistsToBoolConverter}, ConverterParameter=invert}"
+                                   Text="Фото"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontWeight="Bold"/>
+                      </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="10,0,10,0" Spacing="2">
+                      <TextBlock FontWeight="Bold">
+                        <Run Text="{Binding CategoryName}"/>
+                        <Run Text=" | "/>
+                        <Run Text="{Binding ProductName}"/>
+                      </TextBlock>
+
+                      <TextBlock Text="Описание товара:" FontWeight="Bold" Foreground="Black"/>
+                      <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="Black"/>
+
+                      <TextBlock Text="Производитель:" FontWeight="Bold" Foreground="Black"/>
+                      <TextBlock Text="{Binding ManufacturerName}" Foreground="Black"/>
+
+                      <TextBlock Text="Поставщик:" FontWeight="Bold" Foreground="Black"/>
+                      <TextBlock Text="{Binding SupplierName}" Foreground="Black"/>
+
+                      <TextBlock Text="Цена:" FontWeight="Bold" Foreground="Black"/>
+                      <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}" Foreground="Black"/>
+
+                      <TextBlock Text="Единица измерения:" FontWeight="Bold" Foreground="Black"/>
+                      <TextBlock Text="{Binding UnitOfMeasure}" Foreground="Black"/>
+
+                      <TextBlock Text="Количество на складе:" FontWeight="Bold" Foreground="Black"/>
+                      <TextBlock Text="{Binding StockQuantity}" Foreground="Black"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Padding="10">
+                      <StackPanel Spacing="8">
+                        <TextBlock Text="Действующая скидка" FontWeight="Bold" Foreground="Black"/>
+                        <Border Padding="8,4" CornerRadius="6"
+                                Background="{Binding CurrentDiscount, Converter={StaticResource DiscountBackgroundConverter}}">
+                          <TextBlock Text="{Binding CurrentDiscount, StringFormat={}{0}%}"
+                                     HorizontalAlignment="Center"
+                                     FontWeight="Bold"/>
+                        </Border>
+                      </StackPanel>
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </TabItem>
+
+      <TabItem x:Name="ordersTab" Header="Заказы" IsVisible="False">
+        <Grid RowDefinitions="Auto,*">
+          <StackPanel x:Name="ordersAdminPanel"
+                      Orientation="Horizontal"
+                      Spacing="10"
+                      Margin="0,0,0,10"
+                      HorizontalAlignment="Right"
+                      Grid.Row="0"
+                      IsVisible="False"
+                      Background="#7FFF00">
+            <Button x:Name="addOrderButton" Content="Добавить" Width="120" Background="#00FA9A"/>
+            <Button x:Name="editOrderButton" Content="Изменить" Width="120" Background="#00FA9A"/>
+            <Button x:Name="deleteOrderButton" Content="Удалить" Width="120" Background="#00FA9A"/>
+          </StackPanel>
+
+          <ListBox x:Name="ordersListBox"
+                   Grid.Row="1"
+                   SelectionMode="Single">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="local:OrderDto">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <TextBlock Text="{Binding OrderNumber}" Width="90"/>
+                  <TextBlock Text="{Binding OrderStatus}" Width="140"/>
+                  <TextBlock Text="{Binding OrderDate, StringFormat={}{0:yyyy-MM-dd}}" Width="130"/>
+                  <TextBlock Text="{Binding UserFullName}" Width="260"/>
+                  <TextBlock Text="{Binding PickupAddress}" Width="220"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</Window>
+
